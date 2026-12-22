@@ -11,10 +11,11 @@ def convolve2d(channel, kernel) -> np.ndarray:
     pad_h, pad_w = kh // 2, kw // 2
 
     padded_channel = np.pad(channel, ((pad_h, pad_h), (pad_w, pad_w)), mode='edge')
+    h, w = channel.shape
     
     output = np.zeros_like(channel, dtype=np.float32)
     for i in range(kh):
         for j in range(kw):
-            output += kernel[i, j] * padded_channel[i : i+channel.shape[0], j : j+channel.shape[1]]
+            output += kernel[i, j] * padded_channel[i : i+h, j : j+w]
     
-    return output
+    return output 
