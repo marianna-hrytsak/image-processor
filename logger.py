@@ -6,6 +6,9 @@ def setup_logger(logfile, level=logging.INFO):
     logger = logging.getLogger("image_processor")
     logger.setLevel(level)
 
+    if logger.hasHandlers():
+        logger.handlers.clear()
+
     formatter = logging.Formatter("%(asctime)s | %(levelname)s | %(processName)s | %(message)s")
 
     console_handler = logging.StreamHandler()

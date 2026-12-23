@@ -16,7 +16,7 @@ def find_images(folder_path: Path) -> list[Path]: #config
         raise FileNotFoundError(f"Folder {folder_path} nie istnieje.")
 
     if not folder_path.is_dir():
-        raise FileNotFoundError(f"{folder_path} nie jest folderem.")
+        raise NotADirectoryError(f"{folder_path} nie jest folderem.")
 
     images = [file for file in folder_path.iterdir() if file.is_file() and file.suffix.lower() in EXTENSIONS]
 
@@ -30,7 +30,7 @@ def load_image(path: Path) -> np.ndarray:
             arr = np.array(rgb)
 
             return arr
-    except Exception as e:
+    except (OSError, ValueError) as e:
         raise ImageLoadError(f"Nie można wczytać obrazu z {path}: {e}") from e
 
 
@@ -46,7 +46,7 @@ def save_image(array: np.ndarray, path: Path):
         
         img = Image.fromarray(array)
         img.save(path)
-    except Exception as e:
+    except (OSError, ValueError) as e:
         raise ImageSaveError(f"Nie można zapisać obrazu do {path}: {e}") from e
 
 
