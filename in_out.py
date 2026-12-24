@@ -56,3 +56,9 @@ def output_path(input_path, filter_name, output_dir) -> Path:
     output_filename = f"{stem}_{ext_without_dot}_{filter_name}.png"
 
     return output_dir / output_filename
+
+
+def get_image_shape(path) -> tuple[int, int, int]:
+    with Image.open(path) as img:
+        width, height = img.size 
+    return (height, width, 3)
